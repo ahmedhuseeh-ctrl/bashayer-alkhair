@@ -1,0 +1,11 @@
+{
+  "name": "بشاير الخير",
+  "short_name": "بشاير الخير",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f766e",
+  "lang": "ar",
+  "dir": "rtl"
+}
