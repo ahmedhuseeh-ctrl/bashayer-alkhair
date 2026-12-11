@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", "Noto Naskh Arabic", "Segoe UI", tahoma, sans-serif;
+  --font-display: "Amiri", "IBM Plex Sans Arabic", "Noto Naskh Arabic", serif;
+
+  --color-bg: #f3eee6;
+  --color-surface: #fffcf8;
+  --color-ink: #1c1915;
+  --color-muted: #6e675e;
+  --color-line: #e4d9cb;
+  --color-primary: #0e6b52;
+  --color-primary-ink: #f3fff8;
+  --color-accent: #b85a28;
+  --color-accent-ink: #fff7f2;
+
+  --shadow-card: 0 0 0 1px rgba(28, 25, 21, 0.06), 0 1px 2px -1px rgba(28, 25, 21, 0.06),
+    0 10px 24px -16px rgba(28, 25, 21, 0.35);
+  --shadow-pop: 0 0 0 1px rgba(28, 25, 21, 0.08), 0 16px 40px -20px rgba(28, 25, 21, 0.45);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  img {
+    outline: 1px solid rgba(28, 25, 21, 0.1);
+    outline-offset: -1px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.scroll-x {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.scroll-x::-webkit-scrollbar {
+  display: none;
+}
+
+.dock {
+  padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
+}
+
+.clip-x {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.table-wide {
+  min-width: 40rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
