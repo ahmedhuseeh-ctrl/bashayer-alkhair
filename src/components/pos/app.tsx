@@ -21,9 +21,7 @@ function BootScreen() {
   return (
     <main className="grid min-h-dvh place-items-center bg-bg px-6 text-ink">
       <div className="text-center">
-        <div className="mx-auto grid size-14 place-items-center rounded-2xl bg-primary font-display text-3xl text-primary-ink">
-          ب
-        </div>
+        <img src="/icon-192.png" alt="" className="mx-auto size-16 rounded-2xl" />
         <h1 className="mt-4 font-display text-4xl">بشاير الخير</h1>
         <p className="mt-2 text-sm text-muted">جارٍ فتح دفتر المحل</p>
       </div>
@@ -71,9 +69,7 @@ function Shell() {
     <div className="min-h-dvh bg-bg text-ink">
       <header className="sticky top-0 z-30 border-b border-line bg-bg/95">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4">
-          <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary font-display text-2xl leading-none text-primary-ink" aria-hidden>
-            ب
-          </div>
+          <img src="/icon-192.png" alt="" className="size-11 shrink-0 rounded-xl" />
           <div className="min-w-0 flex-1">
             <p className="font-display text-2xl leading-tight">بشاير الخير</p>
             <p className="truncate text-xs text-muted">نقطة بيع · مخزون · حسابات</p>

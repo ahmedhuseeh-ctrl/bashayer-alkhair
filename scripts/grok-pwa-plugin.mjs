@@ -21,6 +21,10 @@ import {
 export const GROK_OG_IDENTITY_ID = "virtual:grok-og-identity";
 
 const INSTALL_PAGE_PATH = join(dirname(fileURLToPath(import.meta.url)), "install-page.html");
+const PUBLIC_MANIFEST_PATH = join(
+  dirname(fileURLToPath(import.meta.url)),
+  "../public/manifest.webmanifest",
+);
 
 function requestHost(req) {
   const forwarded = req.headers["x-forwarded-host"];
@@ -49,6 +53,16 @@ function serveGrokPwa(middlewares) {
     const method = (req.method ?? "GET").toUpperCase();
     if (method !== "GET") {
       next();
+      return;
+    }
+
+    if (pathOnly === "/manifest.webmanifest") {
+      const body = readFileSync(PUBLIC_MANIFEST_PATH);
+      res.statusCode = 200;
+      res.setHeader("content-type", "application/manifest+json; charset=utf-8");
+      res.setHeader("cache-control", "no-cache");
+      res.setHeader("content-length", String(body.byteLength));
+      res.end(body);
       return;
     }
 
