@@ -39,7 +39,17 @@ export function App() {
   return <Shell />;
 }
 
+const STORE_NAME_KEY = "bashayer_store_name";
+function getSavedStoreName() {
+  try { return (localStorage.getItem(STORE_NAME_KEY) || "").trim() || "بشاير الخير"; }
+  catch (e) { return "بشاير الخير"; }
+}
 function Shell() {
+  const [storeName, setStoreName] = useState("بشاير الخير");
+  const [editingStore, setEditingStore] = useState(false);
+  const [draftStoreName, setDraftStoreName] = useState("بشاير الخير");
+  useEffect(() => { const saved = getSavedStoreName(); setStoreName(saved); setDraftStoreName(saved); }, []);
+  const saveStoreName = () => { const clean = draftStoreName.trim() || "بشاير الخير"; setStoreName(clean); setDraftStoreName(clean); try { localStorage.setItem(STORE_NAME_KEY, clean); } catch (e) {} setEditingStore(false); };
   const screen = usePos((state) => state.screen);
   const setScreen = usePos((state) => state.setScreen);
   const products = usePos((state) => state.products);
@@ -71,7 +81,16 @@ function Shell() {
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4">
           <img src="/icon-192.png" alt="" className="size-11 shrink-0 rounded-xl" />
           <div className="min-w-0 flex-1">
-            <p className="font-display text-2xl leading-tight">بشاير الخير</p>
+                <div className="flex items-center gap-2">
+                  <p className="font-display text-2xl leading-tight truncate">{storeName}</p>
+                  <button type="button" onClick={() => { setDraftStoreName(storeName); setEditingStore((v) => !v); }} className="rounded-lg border border-line px-2 py-0.5 text-xs text-muted hover:text-ink">تعديل</button>
+                </div>
+                {editingStore ? (
+                  <div className="mt-1 flex items-center gap-1.5">
+                    <input type="text" value={draftStoreName} onChange={(e) => setDraftStoreName(e.target.value)} placeholder="اسم المحل" className="h-7 w-40 rounded-lg border border-line bg-bg px-2 text-xs text-ink" />
+                    <button type="button" onClick={saveStoreName} className="h-7 rounded-lg bg-primary px-2.5 text-xs font-semibold text-primary-ink">حفظ</button>
+                  </div>
+                ) : null}
             <p className="truncate text-xs text-muted">نقطة بيع · مخزون · حسابات</p>
           </div>
           <div className="hidden text-end md:block">
