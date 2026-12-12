@@ -1,6 +1,7 @@
 {
-  "name": "بشاير الخير",
-  "short_name": "بشاير الخير",
+  "name": "Bashayer El-Khair",
+  "short_name": "Bashayer El-Khair",
+  "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -19,12 +20,6 @@
       "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
       "purpose": "any"
     }
   ]
